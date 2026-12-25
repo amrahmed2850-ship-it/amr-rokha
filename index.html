@@ -35,14 +35,35 @@ a.card:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 .card div{padding:14px 16px 16px}
 h3{font-size:1.15rem;line-height:1.4}
 .card p{color:var(--soft)}
+.tabs{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:12px;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs button{min-height:48px;padding:6px 28px;border:2px solid var(--ink);border-radius:99px;background:none;color:var(--ink);font:400 1.35rem/1.3 Lalezar,Tajawal,sans-serif;cursor:pointer}
+.tabs [aria-selected=true]{background:var(--ink);color:#ffc93c}
+.tabs :focus-visible,button.card:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+[hidden]{display:none}
+[role=tabpanel]{scroll-margin-top:72px}
+#videos ul{grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:clamp(12px,2vw,24px)}
+button.card{width:100%;padding:0;font:inherit;text-align:start;cursor:pointer;display:flex;flex-direction:column}
+button.card:hover{border-color:var(--hot);box-shadow:0 8px 24px #241a5e1f}
+button.card img{aspect-ratio:9/16;object-fit:cover}
+.pic{position:relative;display:block}
+.pic::after{content:"";position:absolute;bottom:12px;inset-inline-end:12px;width:48px;height:48px;border-radius:50%;background:#ffc93c url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 6.5v11l9-5.5z' fill='%23241a5e'/></svg>") center/28px no-repeat}
+dialog{margin:auto;padding:0;border:0;background:none;max-width:none;max-height:none}
+dialog::backdrop{background:#120c33e6}
+dialog video{display:block;width:min(94vw,calc(88vh*var(--r,.5625)));aspect-ratio:var(--r,.5625);border-radius:14px;background:#000}
+dialog button{position:absolute;z-index:1;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:#120c33d9;color:#fff;font-size:1.1rem;cursor:pointer}
 </style>
 </head>
 <body>
 <header><h1>معرض عمرو رخا</h1><div class="in">
-<p>65 موقع اشتغلنا عليهم. دوس على أي كارت يفتحلك الموقع.</p>
+<p>65 موقع و24 فيديو اشتغلنا عليهم. دوس على أي كارت يفتحلك.</p>
 <div class="pics"><img src="shots/oliviano.webp" width="800" height="500" alt=""><img src="shots/scooter-store.webp" width="800" height="500" alt=""><img src="shots/amr-ahmed.webp" width="800" height="500" alt=""></div>
 </div></header>
+<nav class="tabs" role="tablist" aria-label="أقسام المعرض">
+<button type="button" role="tab" id="tab-sites" aria-controls="sites" aria-selected="true">مواقع</button>
+<button type="button" role="tab" id="tab-videos" aria-controls="videos" aria-selected="false" tabindex="-1">فيديوهات</button>
+</nav>
 <main>
+<div id="sites" role="tabpanel" aria-labelledby="tab-sites">
 <section><h2>متاجر ومطاعم <span>3</span></h2><ul><li><a class="card" href="https://amrahmed2850-ship-it.github.io/oliviano/" target="_blank" rel="noopener"><img src="shots/oliviano.webp" width="800" height="500" loading="lazy" alt=""><div><h3><bdi>أوليفيانو</bdi></h3><p>موقع مطعم بيتزا: المنيو وتركيب البيتزا والطلب</p></div></a></li>
 <li><a class="card" href="https://amrahmed2850-ship-it.github.io/scooter-store/" target="_blank" rel="noopener"><img src="shots/scooter-store.webp" width="800" height="500" loading="lazy" alt=""><div><h3><bdi>معرض السكوتر</bdi></h3><p>متجر سكوترات كامل: بحث ومقارنة وصفحة لكل سكوتر</p></div></a></li>
 <li><a class="card" href="https://amrahmed2850-ship-it.github.io/shift/" target="_blank" rel="noopener"><img src="shots/shift.webp" width="800" height="500" loading="lazy" alt=""><div><h3><bdi>SHIFT</bdi></h3><p>متجر سكوترات وموتوسيكلات تجريبي</p></div></a></li></ul></section>
@@ -108,7 +129,50 @@ h3{font-size:1.15rem;line-height:1.4}
 <li><a class="card" href="https://amrahmed2850-ship-it.github.io/elshambo-vespa/" target="_blank" rel="noopener"><img src="shots/elshambo-vespa.webp" width="800" height="500" loading="lazy" alt=""><div><h3><bdi>محل الشامبو للفيسبا</bdi></h3><p>موقع معرض سكوترات في شربين</p></div></a></li>
 <li><a class="card" href="https://amrahmed2850-ship-it.github.io/elmotamayez-moto/" target="_blank" rel="noopener"><img src="shots/elmotamayez-moto.webp" width="800" height="500" loading="lazy" alt=""><div><h3><bdi>معرض المتميز ELMOTAMAYEZ</bdi></h3><p>موقع معرض سكوترات في منية النصر</p></div></a></li>
 <li><a class="card" href="https://amrahmed2850-ship-it.github.io/nabil-motors/" target="_blank" rel="noopener"><img src="shots/nabil-motors.webp" width="800" height="500" loading="lazy" alt=""><div><h3><bdi>نبيل موتورز Nabil Motors</bdi></h3><p>موقع معرض سكوترات في المطرية</p></div></a></li></ul></section>
+</div>
+<div id="videos" role="tabpanel" aria-labelledby="tab-videos" hidden>
+<section><h2><bdi>محتوى عمرو</bdi> <span>4</span></h2><ul><li><button class="card" type="button" data-video="amr1" data-title="محدش سأله"><span class="pic"><img src="videos/amr1.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>محدش سأله</bdi></h3><p>من سلسلة «عمرو»</p></div></button></li>
+<li><button class="card" type="button" data-video="amr2" data-title="مشاعر صفر"><span class="pic"><img src="videos/amr2.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>مشاعر صفر</bdi></h3><p>من سلسلة «عمرو»</p></div></button></li>
+<li><button class="card" type="button" data-video="reveal" data-title="مونتاج بالذكاء الاصطناعي"><span class="pic"><img src="videos/reveal.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>مونتاج بالذكاء الاصطناعي</bdi></h3><p>مؤثرات على فيديو حقيقي</p></div></button></li>
+<li><button class="card" type="button" data-video="marriage" data-title="هتتجوز بعد كام سنة؟"><span class="pic"><img src="videos/marriage.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>هتتجوز بعد كام سنة؟</bdi></h3><p>موشن جرافيك</p></div></button></li></ul></section>
+<section><h2><bdi>وجهتك التسويقية</bdi> <span>6</span></h2><ul><li><button class="card" type="button" data-video="oud" data-title="الإعلان الغنائي"><span class="pic"><img src="videos/oud.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>الإعلان الغنائي</bdi></h3><p>موشن كرتون سعودي</p></div></button></li>
+<li><button class="card" type="button" data-video="podcast" data-title="بودكاست وجهتك"><span class="pic"><img src="videos/podcast.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>بودكاست وجهتك</bdi></h3><p>كرتون حواري</p></div></button></li>
+<li><button class="card" type="button" data-video="choose" data-title="اختار شركتك صح"><span class="pic"><img src="videos/choose.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>اختار شركتك صح</bdi></h3><p>موشن جرافيك</p></div></button></li>
+<li><button class="card" type="button" data-video="strategy" data-title="وش الاستراتيجية؟"><span class="pic"><img src="videos/strategy.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>وش الاستراتيجية؟</bdi></h3><p>موشن جرافيك</p></div></button></li>
+<li><button class="card" type="button" data-video="posts" data-title="كم منشور بالشهر؟"><span class="pic"><img src="videos/posts.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>كم منشور بالشهر؟</bdi></h3><p>موشن جرافيك</p></div></button></li>
+<li><button class="card" type="button" data-video="ep1" data-title="الحلقة الأولى"><span class="pic"><img src="videos/ep1.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>الحلقة الأولى</bdi></h3><p>حلقة يوتيوب كاملة</p></div></button></li></ul></section>
+<section><h2><bdi>SWANKY</bdi> <span>5</span></h2><ul><li><button class="card" type="button" data-video="flow" data-title="يوم كامل"><span class="pic"><img src="videos/flow.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>يوم كامل</bdi></h3><p>إعلان واقعي</p></div></button></li>
+<li><button class="card" type="button" data-video="offer" data-title="كل أدواتك في كوب واحد"><span class="pic"><img src="videos/offer.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>كل أدواتك في كوب واحد</bdi></h3><p>إعلان منتج</p></div></button></li>
+<li><button class="card" type="button" data-video="winter" data-title="عرض الشتاء"><span class="pic"><img src="videos/winter.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>عرض الشتاء</bdi></h3><p>ستوب موشن</p></div></button></li>
+<li><button class="card" type="button" data-video="parts" data-title="قطعة قطعة"><span class="pic"><img src="videos/parts.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>قطعة قطعة</bdi></h3><p>فيلم منتج 3D</p></div></button></li>
+<li><button class="card" type="button" data-video="journey" data-title="من المصنع لإيدك"><span class="pic"><img src="videos/journey.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>من المصنع لإيدك</bdi></h3><p>فيلم منتج 3D</p></div></button></li></ul></section>
+<section><h2><bdi>جنى العود</bdi> <span>4</span></h2><ul><li><button class="card" type="button" data-video="jana-call" data-title="المكالمة"><span class="pic"><img src="videos/jana-call.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>المكالمة</bdi></h3><p>إعلان تمثيلي</p></div></button></li>
+<li><button class="card" type="button" data-video="jana-cinematic" data-title="العود والجمر"><span class="pic"><img src="videos/jana-cinematic.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>العود والجمر</bdi></h3><p>إعلان سينمائي</p></div></button></li>
+<li><button class="card" type="button" data-video="jana-3d" data-title="العود بالـ 3D"><span class="pic"><img src="videos/jana-3d.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>العود بالـ 3D</bdi></h3><p>موشن 3D</p></div></button></li>
+<li><button class="card" type="button" data-video="jana-ugc" data-title="فتح العلبة"><span class="pic"><img src="videos/jana-ugc.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>فتح العلبة</bdi></h3><p>تجربة منتج</p></div></button></li></ul></section>
+<section><h2><bdi>مطاعم وإعلانات تانية</bdi> <span>5</span></h2><ul><li><button class="card" type="button" data-video="burger" data-title="برجر نهم"><span class="pic"><img src="videos/burger.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>برجر نهم</bdi></h3><p>إعلان مطعم</p></div></button></li>
+<li><button class="card" type="button" data-video="web" data-title="نهم: خيط العنكبوت"><span class="pic"><img src="videos/web.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>نهم: خيط العنكبوت</bdi></h3><p>لقطة إعلانية</p></div></button></li>
+<li><button class="card" type="button" data-video="bow" data-title="BOW Coffee"><span class="pic"><img src="videos/bow.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>BOW Coffee</bdi></h3><p>إعلان كركديه بارد</p></div></button></li>
+<li><button class="card" type="button" data-video="alsoon" data-title="ALSOON SPORTS"><span class="pic"><img src="videos/alsoon.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>ALSOON SPORTS</bdi></h3><p>إعلان جهاز رياضي</p></div></button></li>
+<li><button class="card" type="button" data-video="nadia" data-title="نادية"><span class="pic"><img src="videos/nadia.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>نادية</bdi></h3><p>موشن جرافيك لمدرّسة إنجليزي</p></div></button></li></ul></section>
+</div>
 </main>
 <footer>إعداد عمرو رخا</footer>
+<dialog id="player" aria-label="مشغّل الفيديو"><form method="dialog"><button aria-label="اقفل الفيديو">✕</button></form><video controls playsinline preload="none"></video></dialog>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')]
+const pick=t=>tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})
+const fromHash=()=>pick(tabs[location.hash==='#videos'?1:0]) // اللينك بـ #videos بيفتح على الفيديوهات
+tabs.forEach((t,i)=>{
+  t.onclick=()=>{pick(t);history.replaceState(null,'',i?'#videos':location.pathname+location.search)}
+  t.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const o=tabs[1-i];o.click();o.focus()}}
+})
+addEventListener('hashchange',fromHash);fromHash()
+const dlg=document.getElementById('player'),vid=dlg.querySelector('video')
+document.querySelectorAll('[data-video]').forEach(b=>b.onclick=()=>{vid.src=`videos/${b.dataset.video}.mp4`;vid.poster=`videos/${b.dataset.video}.webp`;vid.setAttribute('aria-label',b.dataset.title);dlg.showModal();vid.play().catch(()=>{})})
+vid.onloadedmetadata=()=>vid.style.setProperty('--r',vid.videoWidth/vid.videoHeight)
+dlg.onclose=()=>{vid.pause();vid.removeAttribute('src');vid.load();vid.style.removeProperty('--r')}
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
+</script>
 </body>
 </html>
