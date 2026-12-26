@@ -52,6 +52,7 @@ button.card img{aspect-ratio:9/16;object-fit:cover}
 .dl:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 .pic{position:relative;display:block}
 .pic::after{content:"";position:absolute;bottom:12px;inset-inline-end:12px;width:48px;height:48px;border-radius:50%;background:#ffc93c url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 6.5v11l9-5.5z' fill='%23241a5e'/></svg>") center/28px no-repeat}
+@media(max-width:480px){.tabs{gap:8px}.tabs button{padding:6px 18px;font-size:1.2rem}}
 dialog{margin:auto;padding:0;border:0;background:none;max-width:none;max-height:none}
 dialog::backdrop{background:#120c33e6}
 dialog video{display:block;width:min(94vw,calc(88vh*var(--r,.5625)));aspect-ratio:var(--r,.5625);border-radius:14px;background:#000}
@@ -66,6 +67,7 @@ dialog button{position:absolute;z-index:1;top:10px;right:10px;width:44px;height:
 <nav class="tabs" role="tablist" aria-label="أقسام المعرض">
 <button type="button" role="tab" id="tab-sites" aria-controls="sites" aria-selected="true">مواقع</button>
 <button type="button" role="tab" id="tab-videos" aria-controls="videos" aria-selected="false" tabindex="-1">فيديوهات</button>
+<button type="button" role="tab" id="tab-cv" aria-controls="cv" aria-selected="false" tabindex="-1">C.V</button>
 </nav>
 <main>
 <div id="sites" role="tabpanel" aria-labelledby="tab-sites">
@@ -173,16 +175,25 @@ dialog button{position:absolute;z-index:1;top:10px;right:10px;width:44px;height:
 <li><button class="card" type="button" data-video="alsoon" data-title="ALSOON SPORTS"><span class="pic"><img src="videos/alsoon.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>ALSOON SPORTS</bdi></h3><p>إعلان جهاز رياضي</p></div></button><a class="dl" href="videos/alsoon.mp4" download="ALSOON SPORTS - عمرو رخا.mp4" aria-label="حمّل فيديو ALSOON SPORTS">حمّل الفيديو <small>4 ميجا</small></a></li>
 <li><button class="card" type="button" data-video="nadia" data-title="نادية"><span class="pic"><img src="videos/nadia.webp" width="540" height="960" loading="lazy" alt=""></span><div><h3><bdi>نادية</bdi></h3><p>موشن جرافيك لمدرّسة إنجليزي</p></div></button><a class="dl" href="videos/nadia.mp4" download="نادية - عمرو رخا.mp4" aria-label="حمّل فيديو نادية">حمّل الفيديو <small>6 ميجا</small></a></li></ul></section>
 </div>
+<div id="cv" role="tabpanel" aria-labelledby="tab-cv" hidden>
+<section><h2><bdi>C.V</bdi> <span>6</span></h2><ul><li><a class="card" href="https://amrahmed2850-ship-it.github.io/amr-world/" target="_blank" rel="noopener"><img src="shots/amr-world.webp" width="800" height="500" loading="lazy" alt=""><div><h3><bdi>خريطة العالم</bdi></h3><p>لعبة RPG واحدة متصلة، وأنا شخصية بلبس مختلف في كل مرحلة</p></div></a></li>
+<li><a class="card" href="https://amrahmed2850-ship-it.github.io/amr-journey/" target="_blank" rel="noopener"><img src="shots/amr-journey.webp" width="800" height="500" loading="lazy" alt=""><div><h3><bdi>الرحلة</bdi></h3><p>سبع أوض واقعية، وبتدخل من شاشة للي بعدها</p></div></a></li>
+<li><a class="card" href="https://amrahmed2850-ship-it.github.io/amr-portfolio/" target="_blank" rel="noopener"><img src="shots/amr-portfolio.webp" width="800" height="500" loading="lazy" alt=""><div><h3><bdi>من البسين للمبيعات</bdi></h3><p>الرحلة المرسومة بالخط الواحد والموسيقى</p></div></a></li>
+<li><a class="card" href="https://amrahmed2850-ship-it.github.io/amr-zh/" target="_blank" rel="noopener"><img src="shots/amr-zh.webp" width="800" height="500" loading="lazy" alt=""><div><h3><bdi>زهقت؟ غيّر</bdi></h3><p>زرار واحد بيقلب الموقع كله بين عوالمي</p></div></a></li>
+<li><a class="card" href="https://amrahmed2850-ship-it.github.io/amr-lane/" target="_blank" rel="noopener"><img src="shots/amr-lane.webp" width="800" height="500" loading="lazy" alt=""><div><h3><bdi>حارة السباحة</bdi></h3><p>بسين واقعي من فوق والكلام على القاع</p></div></a></li>
+<li><a class="card" href="https://amrahmed2850-ship-it.github.io/amr-call/" target="_blank" rel="noopener"><img src="shots/amr-call.webp" width="800" height="500" loading="lazy" alt=""><div><h3><bdi>عمرو بيتصل بيك</bdi></h3><p>الموقع بيبدأ بمكالمة فيديو مني</p></div></a></li></ul></section>
+</div>
 </main>
 <footer>إعداد عمرو رخا</footer>
 <dialog id="player" aria-label="مشغّل الفيديو"><form method="dialog"><button aria-label="اقفل الفيديو">✕</button></form><video controls playsinline preload="none"></video></dialog>
 <script>
 const tabs=[...document.querySelectorAll('[role=tab]')]
 const pick=t=>tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})
-const fromHash=()=>pick(tabs[location.hash==='#videos'?1:0]) // اللينك بـ #videos بيفتح على الفيديوهات
+const key=t=>'#'+t.getAttribute('aria-controls')
+const fromHash=()=>pick(tabs.find(t=>key(t)===location.hash)||tabs[0]) // اللينك بـ #videos أو #cv بيفتح على التاب بتاعته
 tabs.forEach((t,i)=>{
-  t.onclick=()=>{pick(t);history.replaceState(null,'',i?'#videos':location.pathname+location.search)}
-  t.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const o=tabs[1-i];o.click();o.focus()}}
+  t.onclick=()=>{pick(t);history.replaceState(null,'',i?key(t):location.pathname+location.search)}
+  t.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const o=tabs[(i+(e.key==='ArrowLeft'?1:tabs.length-1))%tabs.length];o.click();o.focus()}}
 })
 addEventListener('hashchange',fromHash);fromHash()
 const dlg=document.getElementById('player'),vid=dlg.querySelector('video')
