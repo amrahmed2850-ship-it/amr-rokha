@@ -206,7 +206,7 @@ addEventListener('hashchange',fromHash);fromHash()
 const dlg=document.getElementById('player'),vid=dlg.querySelector('video')
 document.querySelectorAll('[data-video]').forEach(b=>b.onclick=()=>{vid.src=`videos/${b.dataset.video}.mp4`;vid.poster=`videos/${b.dataset.video}.webp`;vid.setAttribute('aria-label',b.dataset.title);dlg.showModal();vid.play().catch(()=>{})})
 vid.onloadedmetadata=()=>vid.style.setProperty('--r',vid.videoWidth/vid.videoHeight)
-dlg.onclose=()=>{vid.pause();vid.removeAttribute('src');vid.load();vid.style.removeProperty('--r')}
+dlg.onclose=()=>{if(dlg.open)return;vid.pause();vid.removeAttribute('src');vid.load();vid.style.removeProperty('--r')} // حدث القفل بييجي متأخر: لو اتفتح فيديو تاني قبله مانمسحوش
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
 </script>
 </body>
